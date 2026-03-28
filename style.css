@@ -1,0 +1,56 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f0f2f5;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-y: scroll; /* always show scrollbar */
+    box-sizing: border-box;
+    padding-top: 20px;
+}
+
+main {display: flex; justify-content: center; align-items: center; flex-direction: column; gap: 20px; margin:10px;}
+
+
+ #progressBarContainer {
+    width: 100vw;
+    background-color: #ddd;
+    height: 15px;
+    border-radius: 10px;
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0%;   /* adjust space from bottom */
+     z-index: 9999;   /* make sure it’s on top of everything so its size does not get messed with. even the natural vertical scrollbar on pages wont mess with it. */
+     pointer-events: none;  /* lets clicks pass through */
+}
+
+
+
+#progressBar {
+    height: 100%;
+    width: 0%; /* Initial width of the progress bar */
+    background-color: blue;
+    border-radius: 10px;
+    transition: width 0.5s ease-in-out; /* Animation effect */
+}
+
+/* Main app content wrapper to give sections a max-width */
+.app-main-content {
+    max-width: 650px; /* Adjust as needed */
+    margin: 0 auto;
+    width: 100%;
+}
+
+p {margin: 0px;}
+
+.front p {font-weight: bold;}
+
+.flashcard {display: flex; flex-direction: column; gap: 4px;}
+.flashcard:hover{border: 1px solid rgb(0, 106, 255); cursor: pointer; padding: 6px;}
+
+.flashcard-container {display: flex; flex-direction: column; gap: 25px;}
+
+.section-header {width: fit-content;}
+.section-header:hover {color: rgb(0, 106, 255); cursor: pointer;} 
